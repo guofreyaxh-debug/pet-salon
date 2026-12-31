@@ -3,360 +3,385 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pastel Pet Paradise</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#ffe1f0,#e8ddff,#dff7ff);
- color:#754d79;text-align:center;
+ margin:0;padding:15px;text-align:center;
+ font-family:Arial,sans-serif;color:#754d79;
+ background:linear-gradient(135deg,#ffe0ef,#e6ddff,#dff7ff);
 }
-header{padding:18px}
-h1{margin:5px;color:#b65c9c;font-size:32px}
-.subtitle{font-size:14px}
+h1{color:#bd66a5;margin:10px}
 .game{
- max-width:950px;margin:10px auto;padding:15px;
- background:#ffffffc9;border:3px solid white;
- border-radius:25px;box-shadow:0 8px 25px #bd91c655;
+ max-width:900px;margin:auto;padding:16px;
+ background:#ffffffd9;border:4px solid white;
+ border-radius:25px;box-shadow:0 8px 25px #b88bb755;
 }
-.top{
- display:flex;justify-content:space-between;
- flex-wrap:wrap;gap:10px;margin-bottom:12px;
-}
-.pill{background:#ffe4f3;padding:10px 15px;border-radius:20px;font-weight:bold}
-.progress{height:13px;background:#f4d9ed;border-radius:20px;overflow:hidden;margin:12px 0}
-#bar{height:100%;width:0;background:#ed91c7;transition:.3s}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}
+.pill{background:#ffe4f3;padding:10px;border-radius:20px;font-weight:bold}
+#progress{height:13px;background:#f4d9ed;border-radius:20px;margin:12px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#dc82bc;transition:.3s}
+#instruction{font-weight:bold;margin:12px}
 .stage{
- position:relative;height:390px;overflow:hidden;
- border:4px solid white;border-radius:22px;
+ height:370px;position:relative;overflow:hidden;
+ border:4px solid white;border-radius:20px;
  background:linear-gradient(#dff6ff,#fff0f7);
+ touch-action:none;
 }
-.stage.bg2{background:linear-gradient(#ffe2ec,#fff7d8)}
-.stage.bg3{background:linear-gradient(#d9edff,#e7dcff)}
-.stage.bg4{background:linear-gradient(#e3f7d9,#fff4db)}
-.floor{
- position:absolute;bottom:0;width:100%;height:75px;
- background:#f8cde5;opacity:.8;
-}
+.bg2{background:linear-gradient(#ffe0ed,#fff7d8)}
+.bg3{background:linear-gradient(#d9edff,#e7dcff)}
+.bg4{background:linear-gradient(#e3f7d9,#fff4db)}
+.floor{position:absolute;bottom:0;height:65px;width:100%;background:#f5cce4}
 .pet{
- position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
- width:190px;height:210px;cursor:pointer;z-index:3;
+ position:absolute;z-index:3;left:50%;top:48%;
+ transform:translate(-50%,-50%);width:180px;
+ cursor:pointer;user-select:none;
 }
-.ears{font-size:65px;line-height:60px}
+.ears{font-size:65px;line-height:65px}
 .face{
- width:150px;height:145px;margin:-4px auto 0;
- border-radius:48% 48% 45% 45%;
- background:var(--fur,#fff0d7);
- border:4px solid #a77b85;
- position:relative;box-shadow:inset 0 -9px #00000008;
+ width:145px;height:140px;margin:auto;
+ border-radius:48%;background:var(--fur,#fff0d7);
+ border:4px solid #a77b85;position:relative;
 }
-.eyes{font-size:31px;letter-spacing:18px;padding-left:12px;padding-top:38px}
-.nose{font-size:20px;margin-top:-2px}
-.cheek{position:absolute;top:90px;color:#f38da9;font-size:23px}
+.eyes{font-size:30px;padding-top:35px;letter-spacing:18px;padding-left:12px}
+.nose{font-size:20px}
+.cheek{position:absolute;top:83px;color:#f38da9}
 .left{left:8px}.right{right:8px}
-.mouth{font-size:20px;margin-top:-5px}
-.bubble{
- position:absolute;font-size:27px;z-index:5;
- animation:float 1.5s infinite alternate;pointer-events:none;
-}
-@keyframes float{to{transform:translateY(-22px) scale(1.15)}}
+.mouth{font-size:20px}
 #water{
- position:absolute;inset:0;background:#8edcff66;
- display:none;z-index:4;pointer-events:none;
+ position:absolute;inset:0;display:none;z-index:5;
+ background:#8edcff66;pointer-events:none;
 }
+.bubble{
+ position:absolute;z-index:6;font-size:27px;
+ pointer-events:none;animation:float 1s infinite alternate;
+}
+@keyframes float{to{transform:translateY(-20px)}}
 .accessory{
- position:absolute;z-index:8;cursor:grab;
- font-size:40px;touch-action:none;user-select:none;
+ position:absolute;z-index:8;font-size:40px;
+ cursor:grab;touch-action:none;user-select:none;
 }
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:15px 0}
 button{
- border:0;border-radius:15px;padding:11px 16px;
- background:#f7c7e4;color:#75466b;font-weight:bold;
- font-size:14px;cursor:pointer;box-shadow:0 3px #dca4c8;
+ border:0;border-radius:14px;padding:11px 15px;
+ margin:4px;background:#f6c7e4;color:#75466b;
+ font-weight:bold;font-size:14px;cursor:pointer;
+ box-shadow:0 3px #dca4c8;
 }
-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
-button:active{transform:translateY(2px);box-shadow:none}
+button:hover{filter:brightness(1.05)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .selected{outline:3px solid #a96ec0;background:#e9d4ff}
-.section{background:#fff4fa;border-radius:17px;padding:12px;margin-top:12px}
-.swatches{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.swatch{width:35px;height:35px;border-radius:50%;border:3px solid white;cursor:pointer}
-#message{font-weight:bold;min-height:25px;margin:8px}
 #next{background:#c6efda;box-shadow:0 3px #91c6aa}
+.section{background:#fff4fa;border-radius:16px;padding:12px;margin-top:12px}
+#message{min-height:25px;font-weight:bold;margin:10px}
+.swatch{width:35px;height:35px;border-radius:50%;border:3px solid white}
 .small{font-size:12px;color:#987b9b}
 </style>
 </head>
 <body>
-<header>
 <h1>🌸 Pastel Pet Paradise 🌸</h1>
-<div class="subtitle">A magical little pet makeover salon!</div>
-</header>
-
+<p>Welcome to your magical pet makeover salon!</p>
 <div class="game">
- <div class="top">
-  <div class="pill" id="levelName">Level 1: Choose Your Pet</div>
+ <div class="stats">
+  <div class="pill" id="levelName">Level 1</div>
   <div class="pill">⭐ Stars: <span id="stars">0</span></div>
   <div class="pill">💖 Happiness: <span id="happy">50</span>%</div>
  </div>
- <div class="progress"><div id="bar"></div></div>
- <div id="instruction">Choose a pet to welcome to your salon!</div>
+ <div id="progress"><div id="bar"></div></div>
+ <div id="instruction">Choose your pet!</div>
 
  <div class="stage" id="stage">
   <div class="floor"></div>
-  <div id="pet" class="pet" title="Click to use your selected tool">
+  <div class="pet" id="pet">
    <div class="ears" id="ears">🐱</div>
    <div class="face" id="face">
     <div class="eyes">• •</div>
-    <div class="cheek left">●</div><div class="cheek right">●</div>
-    <div class="nose">♥</div><div class="mouth">⌣</div>
+    <div class="cheek left">●</div>
+    <div class="cheek right">●</div>
+    <div class="nose">♥</div>
+    <div class="mouth">⌣</div>
    </div>
   </div>
   <div id="water"></div>
  </div>
-
- <div id="message">Welcome! Let's make a cute pet!</div>
+ <div id="message">Choose a pet to begin!</div>
 
  <div class="section">
-  <b>🐾 Choose your pet</b>
-  <div class="controls">
-   <button onclick="choosePet('🐱','cat')">🐱 Kitty</button>
-   <button onclick="choosePet('🐶','dog')">🐶 Puppy</button>
-   <button onclick="choosePet('🐰','bunny')">🐰 Bunny</button>
-   <button onclick="choosePet('🦊','fox')">🦊 Fox</button>
-  </div>
+  <b>🐾 Choose your pet</b><br>
+  <button onclick="choosePet('🐱','Kitty')">🐱 Kitty</button>
+  <button onclick="choosePet('🐶','Puppy')">🐶 Puppy</button>
+  <button onclick="choosePet('🐰','Bunny')">🐰 Bunny</button>
+  <button onclick="choosePet('🦊','Fox')">🦊 Fox</button>
  </div>
 
  <div class="section">
-  <b>🧴 Salon tools</b>
-  <div class="controls">
-   <button id="shampoo" onclick="selectTool('shampoo',this)">🫧 Shampoo</button>
-   <button id="rinse" onclick="selectTool('rinse',this)">🚿 Rinse</button>
-   <button id="dryer" onclick="selectTool('dryer',this)">💨 Dryer</button>
-   <button id="brush" onclick="selectTool('brush',this)">🪮 Brush</button>
-   <button id="treat" onclick="selectTool('treat',this)">🍓 Treat</button>
-  </div>
-  <div class="small">Select a tool, then click your pet!</div>
+  <b>🧴 Salon tools</b><br>
+  <button onclick="setTool('shampoo',this)">🫧 Shampoo</button>
+  <button onclick="setTool('rinse',this)">🚿 Rinse</button>
+  <button onclick="setTool('dryer',this)">💨 Dryer</button>
+  <button onclick="setTool('brush',this)">🪮 Brush</button>
+  <button onclick="setTool('treat',this)">🍓 Treat</button>
+  <p class="small">Choose a tool, then click your pet.</p>
  </div>
 
  <div class="section">
-  <b>🎨 Fur colours</b>
-  <div class="swatches">
-   <button class="swatch" style="background:#fff0d7" onclick="fur('#fff0d7')"></button>
-   <button class="swatch" style="background:#d8a477" onclick="fur('#d8a477')"></button>
-   <button class="swatch" style="background:#f5b8d2" onclick="fur('#f5b8d2')"></button>
-   <button class="swatch" style="background:#b9a5e8" onclick="fur('#b9a5e8')"></button>
-   <button class="swatch" style="background:#b7d9b0" onclick="fur('#b7d9b0')"></button>
-   <button class="swatch" style="background:#fff" onclick="fur('#ffffff')"></button>
-  </div>
+  <b>🎨 Fur colours</b><br>
+  <button class="swatch" style="background:#fff0d7" onclick="changeFur('#fff0d7')"></button>
+  <button class="swatch" style="background:#d8a477" onclick="changeFur('#d8a477')"></button>
+  <button class="swatch" style="background:#f5b8d2" onclick="changeFur('#f5b8d2')"></button>
+  <button class="swatch" style="background:#b9a5e8" onclick="changeFur('#b9a5e8')"></button>
+  <button class="swatch" style="background:#b7d9b0" onclick="changeFur('#b7d9b0')"></button>
+  <button class="swatch" style="background:white" onclick="changeFur('#ffffff')"></button>
  </div>
 
  <div class="section">
-  <b>🎀 Accessories — drag them around!</b>
-  <div class="controls">
-   <button onclick="addAccessory('🎀')">🎀 Bow</button>
-   <button onclick="addAccessory('👑')">👑 Crown</button>
-   <button onclick="addAccessory('🌸')">🌸 Flower</button>
-   <button onclick="addAccessory('🕶️')">🕶️ Glasses</button>
-   <button onclick="addAccessory('💎')">💎 Gem</button>
-  </div>
-  <div class="controls">
-   <button onclick="resizeAccessory(1.2)">➕ Bigger</button>
-   <button onclick="resizeAccessory(.8)">➖ Smaller</button>
-   <button onclick="rotateAccessory()">🔄 Rotate</button>
-   <button onclick="removeAccessory()">🗑️ Remove selected</button>
-  </div>
+  <b>🎀 Fashion accessories</b><br>
+  <button onclick="addAccessory('🎀')">🎀 Bow</button>
+  <button onclick="addAccessory('👑')">👑 Crown</button>
+  <button onclick="addAccessory('🌸')">🌸 Flower</button>
+  <button onclick="addAccessory('🕶️')">🕶️ Glasses</button>
+  <button onclick="addAccessory('💎')">💎 Gem</button><br>
+  <button onclick="resize(1.2)">➕ Bigger</button>
+  <button onclick="resize(.8)">➖ Smaller</button>
+  <button onclick="rotate()">🔄 Rotate</button>
+  <button onclick="removeSelected()">🗑️ Remove</button>
+  <p class="small">Drag accessories around your pet. Click one to select it.</p>
  </div>
 
  <div class="section">
-  <b>🌈 Salon backgrounds</b>
-  <div class="controls">
-   <button onclick="background(1)">🌸 Pink</button>
-   <button onclick="background(2)">💙 Blue</button>
-   <button onclick="background(3)">💜 Purple</button>
-   <button onclick="background(4)">🌿 Garden</button>
-  </div>
+  <b>🌈 Backgrounds</b><br>
+  <button onclick="setBackground(1)">🌸 Pink</button>
+  <button onclick="setBackground(2)">💙 Blue</button>
+  <button onclick="setBackground(3)">💜 Purple</button>
+  <button onclick="setBackground(4)">🌿 Garden</button>
  </div>
 
- <div class="controls">
+ <div style="margin-top:15px">
   <button id="next" onclick="nextLevel()" disabled>Next Level ➜</button>
-  <button onclick="resetGame()">🔄 Restart Game</button>
+  <button onclick="restart()">🔄 Restart</button>
  </div>
 </div>
 
 <script>
-const levels=[
- ["Choose Your Pet","Choose a pet for your salon!",1],
- ["Bubble Bath","Give your pet 4 shampoo scrubs!",4],
- ["Rinse Time","Rinse your pet with water!",1],
- ["Grooming","Dry and brush your pet!",2],
- ["Treat Time","Give your pet a delicious treat!",1],
- ["Fashion Show","Add 3 accessories to your pet!",3],
- ["Photo Studio","Choose a beautiful background!",1]
+const levelData=[
+ {name:"Choose Your Pet",goal:"Choose a pet to begin!",max:1},
+ {name:"Bubble Bath",goal:"Use shampoo four times!",max:4},
+ {name:"Rinse Time",goal:"Select rinse and click your pet!",max:1},
+ {name:"Grooming",goal:"Dry your pet, then brush it!",max:2},
+ {name:"Treat Time",goal:"Give your pet a treat!",max:1},
+ {name:"Fashion Show",goal:"Add three accessories!",max:3},
+ {name:"Photo Studio",goal:"Choose a background!",max:1}
 ];
-let level=1,stars=0,happy=50,progress=0,tool='shampoo';
-let petType='cat',petEmoji='🐱',selected=null;
-let done={},accessories=[];
-const $=id=>document.getElementById(id);
 
-function say(t){$('message').textContent=t}
+let level=1,stars=0,happy=50,progress=0;
+let tool="shampoo",petChosen=false,dried=false;
+let completed={},selected=null,accessories=[];
+
+const el=id=>document.getElementById(id);
+
+function message(t){el("message").textContent=t}
+
 function update(){
- $('levelName').textContent='Level '+level+': '+levels[level-1][0];
- $('instruction').textContent=levels[level-1][1];
- $('stars').textContent=stars;
- $('happy').textContent=happy;
- $('bar').style.width=(progress/levels[level-1][2]*100)+'%';
- $('next').disabled=!done[level];
+ const d=levelData[level-1];
+ el("levelName").textContent="Level "+level+": "+d.name;
+ el("instruction").textContent=d.goal;
+ el("stars").textContent=stars;
+ el("happy").textContent=happy;
+ el("bar").style.width=(progress/d.max*100)+"%";
+ el("next").disabled=!completed[level];
 }
-function choosePet(emoji,type){
- petEmoji=emoji;petType=type;
- $('ears').textContent=emoji;
- say('Aww! Your '+type+' is ready for a makeover!');
- if(level===1) complete();
+
+function complete(){
+ if(completed[level])return;
+ completed[level]=true;
+ stars++;
+ happy=Math.min(100,happy+5);
+ message("🌟 Level complete! You earned a star!");
+ update();
 }
-function fur(colour){$('face').style.setProperty('--fur',colour);say('Lovely new fur colour!')}
-function selectTool(t,button){
+
+function choosePet(emoji,name){
+ el("ears").textContent=emoji;
+ petChosen=true;
+ message("Your "+name+" is ready for a makeover!");
+ if(level===1)complete();
+}
+
+function changeFur(c){
+ el("face").style.setProperty("--fur",c);
+ message("Beautiful new fur colour!");
+}
+
+function setTool(t,b){
  tool=t;
- document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('selected'));
- button.classList.add('selected');
- say('Selected '+t+'. Now click your pet!');
+ document.querySelectorAll(".section button").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");
+ message("Selected "+t+". Click your pet!");
 }
-function bubble(){
- const b=document.createElement('div');
- b.className='bubble';b.textContent=['🫧','✨','💧'][Math.floor(Math.random()*3)];
- b.style.left=(20+Math.random()*60)+'%';
- b.style.top=(20+Math.random()*50)+'%';
- $('stage').appendChild(b);
- setTimeout(()=>b.remove(),1800);
+
+function addBubble(){
+ const b=document.createElement("div");
+ b.className="bubble";
+ b.textContent="🫧";
+ b.style.left=(20+Math.random()*60)+"%";
+ b.style.top=(20+Math.random()*55)+"%";
+ el("stage").appendChild(b);
+ setTimeout(()=>b.remove(),1300);
 }
-function useTool(){
- if(level===1){say('Choose your pet first!');return}
- if(done[level]){say('Level complete! Press Next Level.');return}
+
+function petClick(){
+ if(level===1){
+  message("Choose a pet first!");
+  return;
+ }
+ if(completed[level]){
+  message("This level is complete! Press Next Level.");
+  return;
+ }
+
  if(level===2){
-  if(tool!=='shampoo'){say('Choose shampoo first!');return}
-  bubble();progress++;happy=Math.min(100,happy+5);
-  say('Scrub scrub! '+progress+'/4 shampoo scrubs!');
+  if(tool!=="shampoo"){message("Select shampoo first!");return}
+  progress++;
+  happy=Math.min(100,happy+4);
+  addBubble();
+  message("Scrub scrub! "+progress+"/4");
   if(progress>=4)complete();
  }
  else if(level===3){
-  if(tool!=='rinse'){say('Choose the rinse tool!');return}
-  $('water').style.display='block';
-  setTimeout(()=>$('water').style.display='none',600);
-  document.querySelectorAll('.bubble').forEach(x=>x.remove());
-  progress=1;happy=Math.min(100,happy+10);
-  say('All clean! Your pet is sparkling!');
+  if(tool!=="rinse"){message("Select rinse first!");return}
+  el("water").style.display="block";
+  setTimeout(()=>el("water").style.display="none",700);
+  document.querySelectorAll(".bubble").forEach(x=>x.remove());
+  progress=1;
   complete();
  }
  else if(level===4){
-  if(tool==='dryer'&&!done.dry){
-   done.dry=true;say('Fluffy and dry! Now select the brush.');
-  }else if(tool==='brush'&&done.dry){
-   progress=2;happy=Math.min(100,happy+10);
-   say('Beautifully brushed!');
+  if(tool==="dryer"&&!dried){
+   dried=true;
+   progress=1;
+   message("Nice and fluffy! Now select the brush.");
+  }
+  else if(tool==="brush"&&dried){
+   progress=2;
    complete();
-  }else say('First use the dryer, then the brush!');
+  }
+  else message("First use the dryer, then the brush!");
+  update();
  }
  else if(level===5){
-  if(tool!=='treat'){say('Select the treat tool first!');return}
-  progress=1;happy=Math.min(100,happy+20);
-  say('Yummy! Your pet loves the treat!');
+  if(tool!=="treat"){message("Choose the treat tool!");return}
+  progress=1;
+  happy=Math.min(100,happy+15);
   complete();
  }
  else if(level===6){
-  say('Add accessories using the buttons below!');
+  message("Add three accessories using the buttons!");
  }
  else if(level===7){
-  say('Choose a background for your photo!');
+  message("Choose a background below!");
  }
 }
-$('pet').addEventListener('click',useTool);
 
-function complete(){
- if(done[level])return;
- done[level]=true;
- stars++;happy=Math.min(100,happy+5);
- say('🌟 Level complete! You earned a star!');
- update();
-}
+el("pet").addEventListener("click",petClick);
+
 function addAccessory(emoji){
- if(level!==6){say('Accessories are part of Level 6!');return}
- const a=document.createElement('div');
- a.className='accessory';a.textContent=emoji;
- a.style.left=(35+Math.random()*30)+'%';
- a.style.top=(20+Math.random()*35)+'%';
- $('stage').appendChild(a);
- accessories.push(a);
- selectAccessory(a);
- progress=Math.min(3,progress+1);
- say('Cute accessory added! '+progress+'/3');
- if(progress>=3)complete();
- a.addEventListener('pointerdown',e=>{
-  e.stopPropagation();selectAccessory(a);
-  a.setPointerCapture(e.pointerId);
-  const r=$('stage').getBoundingClientRect();
-  const startX=e.clientX,startY=e.clientY;
-  const oldX=parseFloat(a.style.left),oldY=parseFloat(a.style.top);
-  function move(ev){
-   a.style.left=(oldX+(ev.clientX-startX)/r.width*100)+'%';
-   a.style.top=(oldY+(ev.clientY-startY)/r.height*100)+'%';
-  }
-  function end(){
-   a.removeEventListener('pointermove',move);
-   a.removeEventListener('pointerup',end);
-  }
-  a.addEventListener('pointermove',move);
-  a.addEventListener('pointerup',end);
- });
-}
-function selectAccessory(a){
- selected=a;
- accessories.forEach(x=>x.style.outline=x===a?'2px dashed #b65c9c':'none');
-}
-function resizeAccessory(mult){
- if(!selected){say('Select an accessory first!');return}
- selected.style.fontSize=(parseFloat(getComputedStyle(selected).fontSize)*mult)+'px';
-}
-function rotateAccessory(){
- if(!selected){say('Select an accessory first!');return}
- selected.dataset.rotation=(Number(selected.dataset.rotation||0)+30);
- selected.style.transform='rotate('+selected.dataset.rotation+'deg)';
-}
-function removeAccessory(){
- if(!selected){say('Select an accessory first!');return}
- selected.remove();
- accessories=accessories.filter(x=>x!==selected);
- selected=null;
-}
-function background(n){
- $('stage').className='stage '+(n===1?'': 'bg'+n);
- if(level===7&&!done[level]){
-  progress=1;complete();
- }else say('A lovely new salon background!');
-}
-function nextLevel(){
- if(!done[level])return;
- if(level===7){
-  say('🎉 You finished Pastel Pet Paradise! Amazing work!');
-  $('instruction').textContent='You are a pet makeover superstar!';
-  $('next').disabled=true;
+ if(level!==6){
+  message("Accessories are part of Level 6. Finish the earlier levels first!");
   return;
  }
- level++;progress=0;
- if(level===4){delete done.dry}
- if(level===6)accessories=[];
- update();
- say('Welcome to Level '+level+'!');
+ if(completed[6]){message("Fashion show complete!");return}
+ const a=document.createElement("div");
+ a.className="accessory";
+ a.textContent=emoji;
+ a.style.left="40%";
+ a.style.top="35%";
+ el("stage").appendChild(a);
+ accessories.push(a);
+ selectAccessory(a);
+ progress++;
+ message("Accessory added! "+progress+"/3");
+ if(progress>=3)complete();
+
+ a.addEventListener("pointerdown",e=>{
+  e.stopPropagation();
+  selectAccessory(a);
+  a.setPointerCapture(e.pointerId);
+  const r=el("stage").getBoundingClientRect();
+  const x=e.clientX,y=e.clientY;
+  const left=parseFloat(a.style.left),top=parseFloat(a.style.top);
+  function move(ev){
+   a.style.left=(left+(ev.clientX-x)/r.width*100)+"%";
+   a.style.top=(top+(ev.clientY-y)/r.height*100)+"%";
+  }
+  function end(){
+   a.removeEventListener("pointermove",move);
+   a.removeEventListener("pointerup",end);
+   a.removeEventListener("pointercancel",end);
+  }
+  a.addEventListener("pointermove",move);
+  a.addEventListener("pointerup",end);
+  a.addEventListener("pointercancel",end);
+ });
 }
-function resetGame(){
- level=1;stars=0;happy=50;progress=0;done={};
- accessories.forEach(a=>a.remove());accessories=[];selected=null;
- $('ears').textContent='🐱';
- $('face').style.setProperty('--fur','#fff0d7');
- $('water').style.display='none';
- $('stage').className='stage';
- document.querySelectorAll('.bubble').forEach(x=>x.remove());
- tool='shampoo';
- update();say('Welcome back! Choose your pet!');
+
+function selectAccessory(a){
+ selected=a;
+ accessories.forEach(x=>x.style.outline=x===a?"2px dashed #bd66a5":"none");
+}
+
+function resize(mult){
+ if(!selected){message("Click an accessory first!");return}
+ selected.style.fontSize=(parseFloat(getComputedStyle(selected).fontSize)*mult)+"px";
+}
+function rotate(){
+ if(!selected){message("Click an accessory first!");return}
+ const n=Number(selected.dataset.rot||0)+30;
+ selected.dataset.rot=n;
+ selected.style.transform="rotate("+n+"deg)";
+}
+function removeSelected(){
+ if(!selected){message("Select an accessory first!");return}
+ selected.remove();
+ accessories=accessories.filter(a=>a!==selected);
+ selected=null;
+}
+
+function setBackground(n){
+ el("stage").className="stage"+(n===1?"":" bg"+n);
+ if(level===7&&!completed[7]){
+  progress=1;
+  complete();
+ }else message("Lovely salon background!");
+}
+
+function nextLevel(){
+ if(!completed[level])return;
+ if(level===7){
+  el("instruction").textContent="You are a pet makeover superstar!";
+  message("🎉 Congratulations! You completed all seven levels!");
+  el("next").disabled=true;
+  return;
+ }
+ level++;
+ progress=0;
+ dried=false;
+ update();
+ message("Welcome to Level "+level+"!");
+}
+
+function restart(){
+ level=1;stars=0;happy=50;progress=0;
+ completed={};dried=false;petChosen=false;
+ accessories.forEach(a=>a.remove());
+ accessories=[];selected=null;
+ el("ears").textContent="🐱";
+ el("face").style.setProperty("--fur","#fff0d7");
+ el("stage").className="stage";
+ el("water").style.display="none";
+ document.querySelectorAll(".bubble").forEach(x=>x.remove());
+ tool="shampoo";
+ update();
+ message("Welcome! Choose your pet!");
 }
 update();
 </script>
