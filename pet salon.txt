@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Pet Paradise 🐾</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Trebuchet MS',Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe4f1,#e8dcff,#dcf5ff);
+ color:#76538d;
+ text-align:center;
+}
+header{padding:20px 10px 5px}
+h1{margin:0;color:#b56acb;font-size:34px}
+header p{margin:7px}
+.game{
+ display:flex;justify-content:center;align-items:flex-start;
+ flex-wrap:wrap;gap:18px;padding:15px;
+}
+.panel{
+ width:260px;max-width:95vw;
+ background:#ffffffdf;border:2px solid #f4d7f4;
+ border-radius:22px;padding:15px;
+ box-shadow:0 8px 20px #9775aa25;
+}
+.panel h2{font-size:19px;margin:7px}
+button{
+ border:0;border-radius:13px;padding:10px 13px;margin:4px;
+ background:#f1d7ff;color:#714b91;
+ font-weight:bold;cursor:pointer;
+ transition:.2s;
+}
+button:hover{background:#e5bdf6;transform:scale(1.05)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.pet-stage{
+ width:360px;height:480px;max-width:95vw;
+ position:relative;overflow:hidden;
+ border:4px solid white;border-radius:27px;
+ background:linear-gradient(#d9c9ff,#fff0fa);
+ box-shadow:0 10px 25px #9775aa44;
+}
+.pet-floor{
+ position:absolute;bottom:-30px;left:-20px;
+ width:400px;height:100px;background:#ffffff66;
+ border-radius:50%;
+}
+.pet{
+ position:absolute;top:95px;left:50%;
+ transform:translateX(-50%);
+ width:230px;height:270px;
+}
+.pet-face{
+ position:absolute;left:40px;top:48px;
+ width:150px;height:155px;
+ border-radius:48% 48% 46% 46%;
+ background:var(--fur,#f7c9a5);
+ border:3px solid #a8787655;
+ box-shadow:inset -10px -10px 20px #9b5f5f18;
+ z-index:3;
+}
+.ear{
+ position:absolute;top:5px;width:65px;height:100px;
+ background:var(--fur,#f7c9a5);
+ border:3px solid #a8787655;
+ border-radius:80% 20% 55% 45%;
+ z-index:2;
+}
+.ear:after{
+ content:"";position:absolute;inset:12px;
+ background:#f3a5ba;border-radius:inherit;
+}
+.ear.left{left:42px;transform:rotate(-17deg)}
+.ear.right{right:42px;transform:scaleX(-1) rotate(-17deg)}
+.eye{
+ position:absolute;top:102px;width:18px;height:25px;
+ border-radius:50%;background:#59405d;z-index:5;
+}
+.eye:after{
+ content:"";position:absolute;top:4px;left:4px;
+ width:7px;height:7px;background:white;border-radius:50%;
+}
+.eye.left{left:79px}.eye.right{right:79px}
+.cheek{
+ position:absolute;top:137px;width:25px;height:12px;
+ border-radius:50%;background:#f38ea9aa;
+ filter:blur(2px);z-index:5;
+}
+.cheek.left{left:54px}.cheek.right{right:54px}
+.nose{
+ position:absolute;top:137px;left:109px;
+ width:13px;height:9px;border-radius:50%;
+ background:#a96678;z-index:5;
+}
+.mouth{
+ position:absolute;top:148px;left:105px;
+ width:20px;height:12px;
+ border-bottom:2px solid #a96678;
+ border-radius:50%;z-index:5;
+}
+.belly{
+ position:absolute;top:177px;left:61px;
+ width:110px;height:90px;border-radius:50%;
+ background:var(--fur,#f7c9a5);
+ opacity:.8;
+}
+.pet-name{
+ position:absolute;top:22px;left:0;width:100%;
+ font-size:22px;font-weight:bold;color:#a15fbd;
+}
+.pet-type{font-size:14px}
+.pet-accessories{position:absolute;inset:0;z-index:10;pointer-events:none}
+.item{
+ position:absolute;pointer-events:auto;touch-action:none;
+ cursor:grab;user-select:none;font-size:36px;
+ filter:drop-shadow(1px 2px 2px #76538d55);
+}
+.item:active{cursor:grabbing}
+.bubble{
+ position:absolute;font-size:25px;
+ animation:float 2s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+.progress{
+ width:90%;height:12px;background:#eee0f4;
+ margin:10px auto;border-radius:20px;overflow:hidden;
+}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#f4a9d2,#b99ae9);transition:.3s}
+.level{
+ display:inline-block;background:#fbe8fa;
+ padding:7px 12px;border-radius:20px;font-weight:bold;
+ margin:4px;
+}
+#message{min-height:25px;font-weight:bold;color:#b56acb}
+.swatches{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}
+.swatch{
+ width:30px;height:30px;border-radius:50%;
+ border:3px solid white;box-shadow:0 1px 5px #aaa;cursor:pointer;
+}
+.small{font-size:12px;color:#9b82a9}
+hr{border:0;border-top:1px solid #f0dcef;margin:14px 0}
+@media(max-width:600px){.panel{width:95%}.pet-stage{width:340px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐾 Pastel Pet Paradise 🌸</h1>
+<p>Your very own cute little pet makeover salon!</p>
+<div class="level" id="levelLabel">Level 1: Welcome!</div>
+<div class="progress"><div id="bar"></div></div>
+</header>
+
+<div class="game">
+
+<section class="panel">
+<h2>🐶 Choose your pet</h2>
+<button onclick="choosePet('cat')">🐱 Kitty</button>
+<button onclick="choosePet('dog')">🐶 Puppy</button>
+<button onclick="choosePet('bunny')">🐰 Bunny</button>
+
+<hr>
+<h2>🫧 Spa time</h2>
+<button onclick="doTask('wash')">🧴 Shampoo</button>
+<button onclick="doTask('rinse')">🚿 Rinse</button>
+<button onclick="doTask('dry')">💨 Dry</button>
+<button onclick="doTask('brush')">🪮 Brush</button>
+<p class="small">Complete each spa step to unlock the next level!</p>
+
+<hr>
+<h2>🌸 Fur colours</h2>
+<div class="swatches">
+<div class="swatch" style="background:#f7c9a5" onclick="fur('#f7c9a5')"></div>
+<div class="swatch" style="background:#fff0dc" onclick="fur('#fff0dc')"></div>
+<div class="swatch" style="background:#d8b5e9" onclick="fur('#d8b5e9')"></div>
+<div class="swatch" style="background:#f5b8cf" onclick="fur('#f5b8cf')"></div>
+<div class="swatch" style="background:#a9d9d0" onclick="fur('#a9d9d0')"></div>
+<div class="swatch" style="background:#a9bce9" onclick="fur('#a9bce9')"></div>
+</div>
+</section>
+
+<div class="pet-stage" id="stage">
+<div class="pet-name" id="petName">Mochi</div>
+<div class="pet" id="pet">
+<div class="ear left" id="earL"></div>
+<div class="ear right" id="earR"></div>
+<div class="pet-face" id="face">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="cheek left"></div>
+<div class="cheek right"></div>
+<div class="nose"></div>
+<div class="mouth"></div>
+</div>
+<div class="belly"></div>
+<div class="pet-accessories" id="accessories"></div>
+</div>
+<div class="pet-floor"></div>
+</div>
+
+<section class="panel">
+<h2>🎀 Dress up</h2>
+<button onclick="addItem('🎀')">Bow</button>
+<button onclick="addItem('👑')">Crown</button>
+<button onclick="addItem('🌸')">Flower</button>
+<button onclick="addItem('🕶️')">Glasses</button>
+<button onclick="addItem('🧣')">Scarf</button>
+<button onclick="addItem('✨')">Sparkles</button>
+<button onclick="addItem('🦋')">Butterfly</button>
+<button onclick="addItem('💎')">Gem</button>
+<p class="small">Drag accessories around your pet!</p>
+<button onclick="resizeItem(1.2)">＋ Bigger</button>
+<button onclick="resizeItem(.8)">－ Smaller</button>
+<button onclick="rotateItem()">↻ Rotate</button>
+<button onclick="removeItem()">Remove</button>
+
+<hr>
+<h2>🏡 Salon background</h2>
+<button onclick="background('linear-gradient(#d9c9ff,#fff0fa)')">Lavender</button>
+<button onclick="background('linear-gradient(#ffd6e8,#fff2dc)')">Pink</button>
+<button onclick="background('linear-gradient(#c8ecff,#e5dcff)')">Blue</button>
+<button onclick="background('linear-gradient(#d7f5d9,#fff4df)')">Mint</button>
+</section>
+</div>
+
+<div class="panel" style="width:min(550px,95%);margin:5px auto 25px">
+<h2>⭐ Your makeover journey</h2>
+<p id="taskText">Start by giving your pet a shampoo!</p>
+<p id="message">Welcome to Pastel Pet Paradise! 💗</p>
+<button onclick="nextLevel()" id="nextButton" disabled>Next Level ➜</button>
+<button onclick="resetGame()">↺ Start over</button>
+</div>
+
+<script>
+const face=document.getElementById('face');
+const earL=document.getElementById('earL');
+const earR=document.getElementById('earR');
+const stage=document.getElementById('stage');
+const accessories=document.getElementById('accessories');
+
+let petType='cat';
+let petColour='#f7c9a5';
+let level=1;
+let selected=null;
+let progress=0;
+let rotation=0;
+let completed={};
+
+const levels=[
+ {name:'Welcome!',task:'Choose your pet and get ready for a makeover!'},
+ {name:'Bubble Bath',task:'Give your pet a lovely shampoo and rinse!'},
+ {name:'Grooming',task:'Dry and brush your pet to make their fur fluffy!'},
+ {name:'Fashion Time',task:'Add some cute accessories to your pet!'},
+ {name:'Photo Studio',task:'Choose a background and finish your pet makeover!'}
+];
+
+function message(t){
+ document.getElementById('message').textContent=t;
+}
+function update(){
+ document.getElementById('levelLabel').textContent=
+ 'Level '+level+': '+levels[level-1].name;
+ document.getElementById('taskText').textContent=levels[level-1].task;
+ document.getElementById('bar').style.width=(progress*25)+'%';
+ document.getElementById('nextButton').disabled=progress<4;
+}
+
+function choosePet(type){
+ petType=type;
+ const names={cat:'Mochi',dog:'Biscuit',bunny:'Marshmallow'};
+ document.getElementById('petName').textContent=names[type];
+
+ if(type==='cat'){
+  earL.style.borderRadius='10% 90% 20% 50%';
+  earR.style.borderRadius='90% 10% 50% 20%';
+ }else if(type==='dog'){
+  earL.style.borderRadius='40% 40% 70% 70%';
+  earR.style.borderRadius='40% 40% 70% 70%';
+  earL.style.transform='rotate(-30deg)';
+  earR.style.transform='rotate(30deg)';
+ }else{
+  earL.style.height='140px';
+  earR.style.height='140px';
+  earL.style.top='-45px';
+  earR.style.top='-45px';
+  earL.style.transform='rotate(-12deg)';
+  earR.style.transform='rotate(12deg)';
+ }
+ if(type!=='bunny'){
+  earL.style.height='100px';earR.style.height='100px';
+  earL.style.top='5px';earR.style.top='5px';
+ }
+ message('Aww! '+names[type]+' is ready for a makeover! 🥰');
+}
+
+function fur(c){
+ petColour=c;
+ face.style.setProperty('--fur',c);
+ document.querySelectorAll('.ear').forEach(e=>e.style.background=c);
+ document.querySelector('.belly').style.background=c;
+ message('New fluffy fur colour! 🌸');
+}
+
+function doTask(action){
+ if(level===1){
+  level=2;progress=0;
+  message('Welcome! Your first spa level is unlocked! 🫧');
+  update();
+  return;
+ }
+ if(level===2){
+  if(action==='wash'){
+   completed.wash=true;
+   addBubbles();
+   message('🫧 Shampoo time! Your pet is all bubbly!');
+  }else if(action==='rinse'){
+   if(!completed.wash){message('Use shampoo first!');return}
+   completed.rinse=true;
+   accessories.querySelectorAll('.bubble').forEach(b=>b.remove());
+   message('🚿 All clean! The bubbles are gone!');
+  }else{
+   message('First shampoo and rinse your pet!');
+   return;
+  }
+  progress=(completed.wash?2:0)+(completed.rinse?2:0);
+ }else if(level===3){
+  if(action==='dry'){
+   completed.dry=true;
+   message('💨 Your pet is nice and fluffy!');
+  }else if(action==='brush'){
+   if(!completed.dry){message('Dry your pet first!');return}
+   completed.brush=true;
+   message('🪮 Beautifully brushed fur!');
+  }else{
+   message('Try drying and brushing your pet!');
+   return;
+  }
+  progress=(completed.dry?2:0)+(completed.brush?2:0);
+ }else if(level===4){
+  message('Add accessories from the dress-up panel!');
+  return;
+ }else{
+  message('Your pet is ready for the photo shoot! 📸');
+  return;
+ }
+ update();
+ if(progress>=4)message('🎉 Level complete! Press Next Level!');
+}
+
+function addBubbles(){
+ for(let i=0;i<9;i++){
+  const b=document.createElement('div');
+  b.className='bubble';b.textContent='🫧';
+  b.style.left=(20+Math.random()*190)+'px';
+  b.style.top=(65+Math.random()*180)+'px';
+  b.style.animationDelay=(Math.random()*2)+'s';
+  accessories.appendChild(b);
+ }
+}
+
+function addItem(symbol){
+ if(level<4){
+  message('Complete your spa levels first! You can still try accessories after Level 3.');
+  if(level===1){level=2;progress=0;update()}
+  return;
+ }
+ const el=document.createElement('div');
+ el.className='item';el.textContent=symbol;
+ el.style.left=(65+Math.random()*90)+'px';
+ el.style.top=(45+Math.random()*150)+'px';
+ el.dataset.size=36;
+ accessories.appendChild(el);
+ makeDraggable(el);
+ selected=el;
+ if(level===4){
+  progress=Math.min(4,progress+1);
+  update();
+  if(progress>=4)message('🌟 Your pet is dressed up! Next level unlocked!');
+ }else{
+  message('Cute accessory added! Drag it around!');
+ }
+}
+
+function makeDraggable(el){
+ let dragging=false,dx=0,dy=0;
+ el.addEventListener('pointerdown',e=>{
+  dragging=true;selected=el;
+  const r=el.getBoundingClientRect();
+  dx=e.clientX-r.left;dy=e.clientY-r.top;
+  el.setPointerCapture(e.pointerId);
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const r=accessories.getBoundingClientRect();
+  el.style.left=(e.clientX-r.left-dx)+'px';
+  el.style.top=(e.clientY-r.top-dy)+'px';
+ });
+ el.addEventListener('pointerup',()=>dragging=false);
+ el.addEventListener('pointercancel',()=>dragging=false);
+}
+function resizeItem(f){
+ if(!selected){message('Select an accessory first!');return}
+ const s=Number(selected.dataset.size||36)*f;
+ selected.dataset.size=s;selected.style.fontSize=s+'px';
+}
+function rotateItem(){
+ if(!selected){message('Select an accessory first!');return}
+ rotation+=25;
+ selected.style.transform='rotate('+rotation+'deg)';
+}
+function removeItem(){
+ if(!selected){message('Select an accessory first!');return}
+ selected.remove();selected=null;
+ message('Accessory removed!');
+}
+function background(c){
+ stage.style.background=c;
+ message('A new photo studio background! 📸');
+}
+
+function nextLevel(){
+ if(progress<4)return;
+ if(level===4){
+  level=5;progress=0;
+  message('🎉 Welcome to the Photo Studio! Pick a beautiful background!');
+  update();
+  return;
+ }
+ if(level===5){
+  message('🏆 You finished the makeover! Your pet looks amazing!');
+  document.getElementById('taskText').textContent=
+   'Congratulations! You are a Pet Makeover Superstar!';
+  document.getElementById('nextButton').disabled=true;
+  return;
+ }
+ level++;
+ progress=0;
+ completed={};
+ update();
+ if(level===3)message('Grooming time! 💗');
+ if(level===4)message('Fashion time! Dress up your pet! 🎀');
+}
+
+function resetGame(){
+ level=1;progress=0;completed={};
+ accessories.innerHTML='';
+ selected=null;rotation=0;
+ choosePet('cat');
+ fur('#f7c9a5');
+ update();
+ message('A fresh new day at the pet salon! 🐾');
+}
+choosePet('cat');
+fur('#f7c9a5');
+update();
+</script>
+</body>
+</html>
